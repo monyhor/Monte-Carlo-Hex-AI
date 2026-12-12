@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.o
+*.obj
+*.out
+*.exe
+*.dSYM/
+build/
+cmake-build-*/
+/hex
