@@ -53,25 +53,7 @@ class hexBoard{
                 if(inBounds(ni,nj)){f(ni,nj);}
             }
     }
-    /*void print(){
-        for(int i=0; i<size;i++){
-            cout<<string(i,' ');
-            for(int j=0;j<size;j++){
-                cout<<static_cast<char> (at(i,j));
-                if(j<size-1){
-                    cout<< "-";
-                }
-            }
-            cout<<"\n";
-            if(i<size-1){
-                cout<<string(i+1,' ');
-                for(int j = 0; j<size-1; j++){
-                    cout<< "\\ / ";
-                }
-                cout<<"\\\n";
-            }
-        }
-    }*/
+   
     void print() const {
         cout<<"Blue (B) top-south , Red (R) west-east\n    ";
         for(int col=1;col<=size;col++){
@@ -129,70 +111,6 @@ bool hasWon(const hexBoard& g, Cell player){
     }
     return false;
 }
-/*class MonteCarloAI{
-    private:
-
-    int trials;
-    hexBoard& graph;
-    Cell aiColor;
-    mt19937 rng;
-    vector<pair<int,int>> legalMoves;
-
-    public:
-    MonteCarloAI(Cell aiColor,hexBoard& g):trials(1000),aiColor(aiColor),graph(g),rng(random_device{}()){}
-    void findLegal(){
-        legalMoves.clear();
-        auto cell = graph.get_Cell();
-        for(int i = 0;i<(graph.getSize()*graph.getSize());i++){
-            if(cell[i] == Cell::empty){
-            legalMoves.push_back({i/graph.getSize(),i%graph.getSize()});
-            }
-        }
-    }
-    pair<int,int> chooseMove(){
-        findLegal();
-
-        if(legalMoves.empty()){
-            return {-1,-1};
-        }
-
-        double mostWinRateCandidate = -1;
-        pair<int,int> bestMove = legalMoves[0];
-
-        for(auto candidate : legalMoves){
-            graph.place(candidate.first,candidate.second,aiColor);
-            auto remainingMoves = legalMoves;
-            remainingMoves.erase(remove(remainingMoves.begin(),
-                                        remainingMoves.end(),
-                                        candidate),
-                                remainingMoves.end());
-
-            int wins = 0;
-            for(int i=0;i<trials;i++){
-                auto moves = remainingMoves;
-                shuffle(moves.begin(),moves.end(),rng);
-                Cell currentPlayer = (aiColor == Cell::blue) ? Cell::red : Cell::blue;
-                for(auto move : moves){
-                    graph.place(move.first,move.second,currentPlayer);
-                    currentPlayer == Cell::red? currentPlayer = Cell::blue : currentPlayer = Cell::red;
-                }
-                if(hasWon(graph,aiColor)){
-                    wins++;
-                }
-                for(auto move: moves){
-                    graph.unplace(move.first,move.second);
-                }
-            }
-            double winRate = static_cast<double>(wins) / trials;
-            if(winRate>mostWinRateCandidate){
-                mostWinRateCandidate = winRate;
-                bestMove = candidate;
-            }
-            graph.unplace(candidate.first,candidate.second);
-        }
-        return bestMove;
-    }
-};*/
 
 /*-----------------------------------------------------------------------------
 |                                                                             |
